@@ -1,0 +1,17 @@
+# Copy to .env. setup_aws_billing.py (AWS's script) writes the first block for you.
+AWS_REGION=us-east-1
+PAYMENT_MANAGER_ARN=
+PAYMENT_MANAGER_ID=
+PAYMENT_CONNECTOR_ID=
+SESSION_ROLE_ARN=
+AGENT_ROLE_ARN=
+
+# apivend on AWS Marketplace. The agent pays this host only.
+SELLER_URL=https://aws.apivend.dev
+
+# Optional
+# INVOICE_DIR=./invoices
+# SESSION_BUDGET_USD=0.20
+# MAX_PRICE_PER_CALL_USD=0.02
+# CHECK_COMPANY=1                  # with MAX_PRICE_PER_CALL_USD=0.15 and a larger budget
+# MODEL_ID=us.anthropic.claude-sonnet-4-6
