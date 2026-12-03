@@ -294,8 +294,9 @@ For every invoice from list_invoices: read_invoice, then check_invoice, then che
 {"and check_company_standing for the supplier " if CHECK_COMPANY else ""}(skip placeholders such as "[Seller name]").
 Decide one of:
 - READY TO BOOK: the invoice is valid and every check is clean.
-- HOLD: the invoice is valid but a check needs a person (an IBAN that is invalid or names no
-  known bank, a supplier that is dissolved, insolvent or debarred, or a check that could not run).
+- HOLD: the invoice is valid but a check needs a person (an invalid IBAN, e.g. a bank code no bank uses;
+  a supplier that is dissolved, insolvent or debarred; or a check that could not run). A valid IBAN
+  without a bank name is fine: banks are only named for German, Austrian and Belgian IBANs.
 - SEND BACK: the invoice is invalid; list the failed rule ids and what each means, for the supplier.
 Write one short block per invoice. Do not add up costs: the program prints what was paid.
 Never call a paid check twice for the same invoice: if one fails, report it as not checked. Each paid check costs money: call each

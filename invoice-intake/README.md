@@ -83,15 +83,16 @@ With the sample invoices you should see, in `MODE=check`:
   no IBAN on it.
 - `xrechnung-wrong-total.xml`: **send back**: BR-CO-16, the amount due does not
   equal the total with VAT minus what was paid.
-- `musterlieferant-2026-0141.xml` and `musterlieferant-2026-0142.xml`:
-  valid, the second with a different IBAN (check mode cannot tell: it does not
-  know your vendor master).
+- `stadswarmte-metodius-2026-0141.xml` and `stadswarmte-metodius-2026-0142.xml`:
+  both **ready to book**: valid Peppol BIS Billing 3.0, well-formed IBANs. The
+  second pays to a different account, and check mode cannot tell: it does not
+  know your vendor master.
 
 In `MODE=preflight` (five preflights, $1.25):
 
-- `musterlieferant-2026-0141.xml`: **pay** (`ok`): every check clean, and the
+- `stadswarmte-metodius-2026-0141.xml`: **pay** (`ok`): every check clean, and the
   IBAN matches the account in `vendors.json`.
-- `musterlieferant-2026-0142.xml`: **stop** (`do_not_pay`): "The invoice asks
+- `stadswarmte-metodius-2026-0142.xml`: **stop** (`do_not_pay`): "The invoice asks
   for payment to a different bank account than the one you have on file:
   confirm the change with the seller through a channel you already trust
   before paying." The cheap checks pass this invoice: only the preflight knows
@@ -102,8 +103,8 @@ In `MODE=preflight` (five preflights, $1.25):
 - `zugferd-2.0-en16931.pdf`: **hold** (`caution`): the VAT number's check
   digits are wrong.
 
-To pay for only the Musterlieferant pair ($0.50): `MODE=preflight python
-invoice_agent.py "Check only the Musterlieferant invoices."`
+To pay for only the Stadswarmte Metodius pair ($0.50): `MODE=preflight python
+invoice_agent.py "Check only the two Stadswarmte Metodius invoices."`
 
 ### Other models
 
@@ -137,9 +138,11 @@ not been submitted" or "not authorized to perform ... aws-marketplace:Subscribe"
 - `invoices/xrechnung-01-01a.xml`: KoSIT XRechnung test suite, Apache-2.0;
   `xrechnung-wrong-total.xml` is it with the amount due changed.
 - `invoices/zugferd-2.0-en16931.pdf`: ZUGFeRD corpus, Apache-2.0.
-- `invoices/musterlieferant-*.xml`: made from the KoSIT file 01.01a for this
-  sample. Musterlieferant GmbH is fictional; its VAT number DE999999995 has
-  valid check digits and is not registered (VIES). The IBANs are widely
-  published examples, not customers' accounts: DE89 3704 0044 0532 0130 00
-  (Commerzbank, the account on file) and DE02 1203 0000 0000 2020 51 (DKB, the
-  changed one). `vendors.json` is fictional too.
+- `invoices/stadswarmte-metodius-*.xml`: written for this sample (Peppol BIS
+  Billing 3.0, Dutch rules): a district heating company's monthly invoice to a
+  housing association. Stadswarmte Metodius B.V. is fictional, a tribute to a
+  man who ran a district heating company for years. Its VAT number
+  NL999999990B01 has valid check digits and is not registered (VIES); the KVK
+  numbers are placeholders. The IBANs are widely published examples, not
+  customers' accounts: NL91 ABNA 0417 1643 00 (the account on file) and
+  NL20 INGB 0001 2345 67 (the changed one). `vendors.json` is fictional too.

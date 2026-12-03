@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional sample for apivend's invoice intake agent (Peppol BIS Billing 3.0, NLCIUS).
+     Stadswarmte Metodius B.V. does not exist: a tribute to a district heating man.
+     Its VAT number NL999999990B01 has valid check digits and is not registered (VIES);
+     the KVK numbers are placeholders. NL20 INGB 0001 2345 67 is a widely published example IBAN (ING), not a customer's account: NOT the account on file. -->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+    <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+    <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+    <cbc:ID>2026-0142</cbc:ID>
+    <cbc:IssueDate>2026-12-01</cbc:IssueDate>
+    <cbc:DueDate>2026-12-31</cbc:DueDate>
+    <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+    <cbc:Note>Warmtelevering november 2026</cbc:Note>
+    <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+    <cbc:BuyerReference>WSV-WARMTE-2026</cbc:BuyerReference>
+    <cac:InvoicePeriod>
+        <cbc:StartDate>2026-11-01</cbc:StartDate>
+        <cbc:EndDate>2026-11-30</cbc:EndDate>
+    </cac:InvoicePeriod>
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <cbc:EndpointID schemeID="0106">99999999</cbc:EndpointID>
+            <cac:PartyName>
+                <cbc:Name>Stadswarmte Metodius</cbc:Name>
+            </cac:PartyName>
+            <cac:PostalAddress>
+                <cbc:StreetName>Ketelhuisweg 1</cbc:StreetName>
+                <cbc:CityName>Voorbeeldstad</cbc:CityName>
+                <cbc:PostalZone>9999 ZZ</cbc:PostalZone>
+                <cac:Country>
+                    <cbc:IdentificationCode>NL</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>NL999999990B01</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>Stadswarmte Metodius B.V.</cbc:RegistrationName>
+                <cbc:CompanyID schemeID="0106">99999999</cbc:CompanyID>
+            </cac:PartyLegalEntity>
+            <cac:Contact>
+                <cbc:Name>Debiteurenadministratie</cbc:Name>
+                <cbc:ElectronicMail>facturen@stadswarmte-metodius.example</cbc:ElectronicMail>
+            </cac:Contact>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <cbc:EndpointID schemeID="0106">88888888</cbc:EndpointID>
+            <cac:PostalAddress>
+                <cbc:StreetName>Dorpsplein 2</cbc:StreetName>
+                <cbc:CityName>Voorbeeldstad</cbc:CityName>
+                <cbc:PostalZone>9999 ZY</cbc:PostalZone>
+                <cac:Country>
+                    <cbc:IdentificationCode>NL</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>Woonstichting Voorbeeld</cbc:RegistrationName>
+                <cbc:CompanyID schemeID="0106">88888888</cbc:CompanyID>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+    <cac:PaymentMeans>
+        <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
+        <cbc:PaymentID>2026-0142</cbc:PaymentID>
+        <cac:PayeeFinancialAccount>
+            <cbc:ID>NL20INGB0001234567</cbc:ID>
+            <cbc:Name>Stadswarmte Metodius B.V.</cbc:Name>
+        </cac:PayeeFinancialAccount>
+    </cac:PaymentMeans>
+    <cac:PaymentTerms>
+        <cbc:Note>Betaling binnen 30 dagen onder vermelding van het factuurnummer.</cbc:Note>
+    </cac:PaymentTerms>
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="EUR">73.60</cbc:TaxAmount>
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="EUR">350.47</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="EUR">73.60</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>21</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="EUR">350.47</cbc:LineExtensionAmount>
+        <cbc:TaxExclusiveAmount currencyID="EUR">350.47</cbc:TaxExclusiveAmount>
+        <cbc:TaxInclusiveAmount currencyID="EUR">424.07</cbc:TaxInclusiveAmount>
+        <cbc:PayableAmount currencyID="EUR">424.07</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+    <cac:InvoiceLine>
+        <cbc:ID>1</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="GV">6.5</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">307.97</cbc:LineExtensionAmount>
+        <cac:Item>
+            <cbc:Name>Warmtelevering november 2026 (GJ)</cbc:Name>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>21</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="EUR">47.38</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+    <cac:InvoiceLine>
+        <cbc:ID>2</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="MON">1</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">42.50</cbc:LineExtensionAmount>
+        <cac:Item>
+            <cbc:Name>Vastrecht aansluiting november 2026</cbc:Name>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>S</cbc:ID>
+                <cbc:Percent>21</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="EUR">42.50</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+</Invoice>
