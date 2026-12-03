@@ -68,6 +68,8 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 cp env-sample.txt .env
 python setup_aws_billing.py --region us-east-1   # payment manager and the two roles
+# (it needs a user that may create IAM roles; with an existing payment manager
+#  service role, pass --role-arn and --manager-name)
 python invoice_agent.py                          # MODE=check
 MODE=preflight python invoice_agent.py           # the preflight
 python cleanup.py                                # when you are done
@@ -81,21 +83,38 @@ With the sample invoices you should see, in `MODE=check`:
   no IBAN on it.
 - `xrechnung-wrong-total.xml`: **send back**: BR-CO-16, the amount due does not
   equal the total with VAT minus what was paid.
-- `musterlieferant-2026-0141.xml` and `musterlieferant-2026-0142-changed-iban.xml`:
+- `musterlieferant-2026-0141.xml` and `musterlieferant-2026-0142.xml`:
   valid, the second with a different IBAN (check mode cannot tell: it does not
   know your vendor master).
 
-In `MODE=preflight` the two Musterlieferant invoices show the difference:
+In `MODE=preflight` (five preflights, $1.25):
 
-- `musterlieferant-2026-0141.xml`: **pay** (`ok`): "No problem found by the
-  checks of the invoice rules, VAT number, bank account and sanctions."
-- `musterlieferant-2026-0142-changed-iban.xml`: **stop** (`do_not_pay`): "The
-  invoice asks for payment to a different bank account than the one you have on
-  file: confirm the change with the seller through a channel you already trust
-  before paying."
+- `musterlieferant-2026-0141.xml`: **pay** (`ok`): every check clean, and the
+  IBAN matches the account in `vendors.json`.
+- `musterlieferant-2026-0142.xml`: **stop** (`do_not_pay`): "The invoice asks
+  for payment to a different bank account than the one you have on file:
+  confirm the change with the seller through a channel you already trust
+  before paying." The cheap checks pass this invoice: only the preflight knows
+  your vendor master.
+- `xrechnung-01-01a.xml`: **stop**: its IBAN's bank code (00000000) belongs to
+  no bank, and the VAT number's check digits are wrong.
+- `xrechnung-wrong-total.xml`: **stop**: BR-CO-16, the same IBAN and VAT number.
+- `zugferd-2.0-en16931.pdf`: **hold** (`caution`): the VAT number's check
+  digits are wrong.
 
-To pay for only those two ($0.50): `MODE=preflight python invoice_agent.py
-"Check only the Musterlieferant invoices."`
+To pay for only the Musterlieferant pair ($0.50): `MODE=preflight python
+invoice_agent.py "Check only the Musterlieferant invoices."`
+
+### Other models
+
+Any Bedrock model with tool use works: set `MODEL_ID` (and `BEDROCK_REGION`).
+AWS's setup script lets the agent role call Anthropic models only; for another
+model, add it to the role's `InvokeModel` statement. Anthropic models also need,
+once per AWS account, the use-case form and a first message in the Bedrock
+playground by a user who may subscribe in AWS Marketplace (the account's root
+user, or one with `AWSMarketplaceManageSubscriptions`): that first use
+subscribes the account. Until then calls fail with "Model use case details have
+not been submitted" or "not authorized to perform ... aws-marketplace:Subscribe".
 
 ## How it stays in budget and on task
 
