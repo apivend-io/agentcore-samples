@@ -10,8 +10,10 @@ AGENT_ROLE_ARN=
 SELLER_URL=https://aws.apivend.dev
 
 # Optional
+# MODE=preflight                   # one $0.25 preflight per invoice (default: check, $0.03)
 # INVOICE_DIR=./invoices
-# SESSION_BUDGET_USD=0.20
-# MAX_PRICE_PER_CALL_USD=0.02
+# VENDORS_FILE=./vendors.json      # the account on file per supplier, for the preflight
+# SESSION_BUDGET_USD=0.30          # preflight: 1.50
+# MAX_PRICE_PER_CALL_USD=0.02      # preflight: 0.25
 # CHECK_COMPANY=1                  # with MAX_PRICE_PER_CALL_USD=0.15 and a larger budget
 # MODEL_ID=us.anthropic.claude-sonnet-4-6

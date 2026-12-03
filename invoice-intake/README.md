@@ -8,7 +8,23 @@ them, using [apivend](https://apivend.io)'s checks through AWS Marketplace
 Agentic Commerce. You pay per check on your AWS bill, from a payment session
 with a budget the agent cannot raise. No apivend account, no API key.
 
-For each invoice in `invoices/` (UBL or CII XML, or a Factur-X/ZUGFeRD PDF):
+It runs in one of two modes, for each invoice in `invoices/` (UBL or CII XML,
+or a Factur-X/ZUGFeRD PDF).
+
+### `MODE=preflight`: one call before paying ($0.25 an invoice)
+
+The **invoice preflight** checks everything at once: the invoice rules, the
+seller's VAT number, each payee IBAN and **whether it matches the account in
+your vendor master** (`vendors.json`), sanctions on the seller and the payee
+(OFAC, EU, UK), and whether the supplier was dissolved or debarred. It answers
+`ok`, `caution` or `do_not_pay` with plain reasons, and the agent decides:
+**pay**, **hold** or **stop**.
+
+The changed bank account is the one to watch: business email compromise
+usually means a real-looking invoice from a real supplier, with the fraudster's
+IBAN on it.
+
+### `MODE=check` (default): the cheap checks ($0.03 an invoice)
 
 1. **Invoice check** ($0.01): valid or not under EN 16931 and the rules it
    declares (XRechnung, Peppol BIS Billing 3.0), with every failed rule.
@@ -22,8 +38,9 @@ back** (and which rules to fix).
 
 ## Cost and caps
 
-The defaults fit AWS's own sample: at most $0.02 a call. Three invoices cost
-about $0.09.
+`MODE=check` fits AWS's own sample: at most $0.02 a call; the five sample
+invoices cost about $0.15. `MODE=preflight` needs a cap of $0.25; the five
+sample invoices cost $1.25 (default budget $1.50).
 
 | apivend check on AWS | Price | `MAX_PRICE_PER_CALL_USD` it needs |
 |---|---|---|
@@ -33,6 +50,7 @@ about $0.09.
 | Sanctions screen | $0.05 | 0.05 |
 | Vessel screen, counterparty check, carbon check | $0.10 | 0.10 |
 | Company standing | $0.15 | 0.15 |
+| Invoice preflight | $0.25 | 0.25 |
 | Sanctions screen, batch of up to 50 names | $1.50 | 1.50 |
 
 Not charged: refusals (HTTP 400: not an invoice, bad input) and answers apivend
@@ -50,11 +68,12 @@ python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 cp env-sample.txt .env
 python setup_aws_billing.py --region us-east-1   # payment manager and the two roles
-python invoice_agent.py
+python invoice_agent.py                          # MODE=check
+MODE=preflight python invoice_agent.py           # the preflight
 python cleanup.py                                # when you are done
 ```
 
-With the three sample invoices you should see:
+With the sample invoices you should see, in `MODE=check`:
 
 - `xrechnung-01-01a.xml`: valid XRechnung, but **hold**: its IBAN's bank code
   (00000000) belongs to no bank.
@@ -62,6 +81,14 @@ With the three sample invoices you should see:
   no IBAN on it.
 - `xrechnung-wrong-total.xml`: **send back**: BR-CO-16, the amount due does not
   equal the total with VAT minus what was paid.
+- `musterlieferant-2026-0141.xml` and `musterlieferant-2026-0142-changed-iban.xml`:
+  valid, the second with a different IBAN (check mode cannot tell: it does not
+  know your vendor master).
+
+In `MODE=preflight` the two Musterlieferant invoices show the difference:
+0141 pays to the account on file, 0142 does not and is **stopped**
+(`do_not_pay`: the invoice asks for payment to a different bank account than
+the one you have on file).
 
 ## How it stays in budget and on task
 
@@ -84,3 +111,7 @@ With the three sample invoices you should see:
 - `invoices/xrechnung-01-01a.xml`: KoSIT XRechnung test suite, Apache-2.0;
   `xrechnung-wrong-total.xml` is it with the amount due changed.
 - `invoices/zugferd-2.0-en16931.pdf`: ZUGFeRD corpus, Apache-2.0.
+- `invoices/musterlieferant-*.xml`: made from the KoSIT file 01.01a for this
+  sample. Musterlieferant GmbH is fictional; 0141 carries KoSIT's test IBAN
+  (valid form, no real account) and 0142 the widely published example IBAN
+  DE89 3704 0044 0532 0130 00. `vendors.json` is fictional too.

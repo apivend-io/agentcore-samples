@@ -1,0 +1,4 @@
+{
+  "_comment": "Your vendor master: the bank account you have on file for each supplier, by name as it appears on the invoice. Fictional sample data.",
+  "Musterlieferant GmbH": {"iban": "DE79000000001234567890"}
+}
