@@ -17,3 +17,5 @@ SELLER_URL=https://aws.apivend.dev
 # MAX_PRICE_PER_CALL_USD=0.02      # preflight: 0.25
 # CHECK_COMPANY=1                  # with MAX_PRICE_PER_CALL_USD=0.15 and a larger budget
 # MODEL_ID=us.anthropic.claude-sonnet-4-6
+# BEDROCK_REGION=eu-west-1          # the model elsewhere (payments stay in us-east-1),
+# MODEL_ID=eu.anthropic.claude-sonnet-4-6  # with the matching inference profile

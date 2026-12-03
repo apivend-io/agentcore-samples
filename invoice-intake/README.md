@@ -56,7 +56,10 @@ could not complete (HTTP 503). Every answer names its sources and their dates.
 ## Run it
 
 You need an AWS account with AgentCore payments (us-east-1) and Bedrock model
-access. The payment setup is AWS's: see their
+access: an account's first use of Anthropic models asks for a short use-case
+form in the Bedrock console (once per account; it can take 15 minutes). The
+model may run in another region: set `BEDROCK_REGION=eu-west-1` and
+`MODEL_ID=eu.anthropic.claude-sonnet-4-6`; payments stay in us-east-1. The payment setup is AWS's: see their
 [pay-for-x402-aws-marketplace](https://github.com/awslabs/agentcore-samples/tree/main/01-features/08-agents-that-transact/02-use-cases/pay-for-x402-aws-marketplace)
 sample for what it creates.
 
