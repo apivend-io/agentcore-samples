@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Fictional sample for apivend's invoice intake agent, made from the KoSIT XRechnung test suite file 01.01a (Apache-2.0). Musterlieferant GmbH does not exist. -->
+<!-- Fictional sample for apivend's invoice intake agent, made from the KoSIT XRechnung test suite file 01.01a (Apache-2.0). Musterlieferant GmbH does not exist; its VAT number DE999999995 has valid check digits and is not registered (VIES). -->
 <ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
              xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
              xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
@@ -26,7 +26,7 @@
                 </cac:Country>
             </cac:PostalAddress>
             <cac:PartyTaxScheme>
-                <cbc:CompanyID>DE 123456789</cbc:CompanyID>
+                <cbc:CompanyID>DE999999995</cbc:CompanyID>
                 <cac:TaxScheme>
                     <cbc:ID>VAT</cbc:ID>
                 </cac:TaxScheme>
@@ -65,8 +65,8 @@
     <cac:PaymentMeans>
         <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
         <cac:PayeeFinancialAccount>
-            <!-- the account on file for this supplier (KoSIT's test IBAN: valid form, no real account) -->
-            <cbc:ID>DE79000000001234567890</cbc:ID>
+            <!-- the account on file for this supplier: a widely published example IBAN (Commerzbank), not a real customer's account -->
+            <cbc:ID>DE89370400440532013000</cbc:ID>
         </cac:PayeeFinancialAccount>
     </cac:PaymentMeans>
     <cac:PaymentTerms>

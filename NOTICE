@@ -1,0 +1,11 @@
+apivend AgentCore samples
+Copyright 2026 apivend
+
+This repository includes files from AWS's agentcore-samples
+(https://github.com/awslabs/agentcore-samples), Apache License 2.0,
+Copyright Amazon.com, Inc. or its affiliates:
+invoice-intake/marketplace_payments.py, invoice-intake/setup_aws_billing.py,
+invoice-intake/cleanup.py (unchanged).
+
+Sample invoices: the KoSIT XRechnung test suite and the ZUGFeRD corpus,
+both Apache License 2.0; see invoice-intake/README.md.

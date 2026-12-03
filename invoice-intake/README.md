@@ -1,8 +1,5 @@
 # Invoice intake agent (AgentCore, paid on your AWS bill)
 
-DRAFT: not published. apivend's AWS Marketplace listing is not live yet; this
-sample is tested end to end once it is.
-
 An agent that checks incoming supplier e-invoices before anyone books or pays
 them, using [apivend](https://apivend.io)'s checks through AWS Marketplace
 Agentic Commerce. You pay per check on your AWS bill, from a payment session
@@ -86,9 +83,16 @@ With the sample invoices you should see, in `MODE=check`:
   know your vendor master).
 
 In `MODE=preflight` the two Musterlieferant invoices show the difference:
-0141 pays to the account on file, 0142 does not and is **stopped**
-(`do_not_pay`: the invoice asks for payment to a different bank account than
-the one you have on file).
+
+- `musterlieferant-2026-0141.xml`: **pay** (`ok`): "No problem found by the
+  checks of the invoice rules, VAT number, bank account and sanctions."
+- `musterlieferant-2026-0142-changed-iban.xml`: **stop** (`do_not_pay`): "The
+  invoice asks for payment to a different bank account than the one you have on
+  file: confirm the change with the seller through a channel you already trust
+  before paying."
+
+To pay for only those two ($0.50): `MODE=preflight python invoice_agent.py
+"Check only the Musterlieferant invoices."`
 
 ## How it stays in budget and on task
 
@@ -112,6 +116,8 @@ the one you have on file).
   `xrechnung-wrong-total.xml` is it with the amount due changed.
 - `invoices/zugferd-2.0-en16931.pdf`: ZUGFeRD corpus, Apache-2.0.
 - `invoices/musterlieferant-*.xml`: made from the KoSIT file 01.01a for this
-  sample. Musterlieferant GmbH is fictional; 0141 carries KoSIT's test IBAN
-  (valid form, no real account) and 0142 the widely published example IBAN
-  DE89 3704 0044 0532 0130 00. `vendors.json` is fictional too.
+  sample. Musterlieferant GmbH is fictional; its VAT number DE999999995 has
+  valid check digits and is not registered (VIES). The IBANs are widely
+  published examples, not customers' accounts: DE89 3704 0044 0532 0130 00
+  (Commerzbank, the account on file) and DE02 1203 0000 0000 2020 51 (DKB, the
+  changed one). `vendors.json` is fictional too.
