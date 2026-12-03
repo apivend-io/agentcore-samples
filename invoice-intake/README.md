@@ -35,9 +35,9 @@ back** (and which rules to fix).
 
 ## Cost and caps
 
-`MODE=check` fits AWS's own sample: at most $0.02 a call; the five sample
-invoices cost about $0.15. `MODE=preflight` needs a cap of $0.25; the five
-sample invoices cost $1.25 (default budget $1.50).
+`MODE=check` fits AWS's own sample: at most $0.02 a call; the six sample
+invoices cost about $0.15. `MODE=preflight` needs a cap of $0.25; the six
+sample invoices cost $1.50 (default budget $2.00).
 
 | apivend check on AWS | Price | `MAX_PRICE_PER_CALL_USD` it needs |
 |---|---|---|
@@ -75,33 +75,28 @@ MODE=preflight python invoice_agent.py           # the preflight
 python cleanup.py                                # when you are done
 ```
 
-With the sample invoices you should see, in `MODE=check`:
+### The sample invoices
 
-- `xrechnung-01-01a.xml`: valid XRechnung, but **hold**: its IBAN's bank code
-  (00000000) belongs to no bank.
-- `zugferd-2.0-en16931.pdf`: valid (one warning from the sample itself);
-  no IBAN on it.
-- `xrechnung-wrong-total.xml`: **send back**: BR-CO-16, the amount due does not
-  equal the total with VAT minus what was paid.
-- `stadswarmte-metodius-2026-0141.xml` and `stadswarmte-metodius-2026-0142.xml`:
-  both **ready to book**: valid Peppol BIS Billing 3.0, well-formed IBANs. The
-  second pays to a different account, and check mode cannot tell: it does not
-  know your vendor master.
+Six invoices from a small, fictional district heating world: a Dutch heat
+company, its German pipe supplier and British meter maker, and an American
+steam utility that buys the same pipes. Each shows one thing:
 
-In `MODE=preflight` (five preflights, $1.25):
+| Invoice | Format | `MODE=check` | `MODE=preflight` |
+|---|---|---|---|
+| `stadswarmte-metodius-2026-0141.xml`: monthly heat bill | Peppol BIS (NL) | ready to book | **pay** (`ok`) |
+| `stadswarmte-metodius-2026-0142.xml`: the same bill, another bank account | Peppol BIS (NL) | ready to book | **stop** (`do_not_pay`): not the account on file |
+| `isolierrohr-brandt-re-2026-118.xml`: pipes, total with two digits swapped | XRechnung (UBL) | send back: BR-CO-16 | **stop**: BR-CO-16 |
+| `isolierrohr-brandt-re-2026-121.xml`: pipes exported to the US | CII (Factur-X's XML) | ready to book | **pay** (`ok`) |
+| `calder-valley-metering-inv-4471.xml`: heat meters, "please note our new bank details" | Peppol BIS (UK) | ready to book | **hold** (`caution`): a Lithuanian account for a UK seller; not in Companies House |
+| `zugferd-2.0-en16931.pdf`: from the ZUGFeRD corpus | Factur-X/ZUGFeRD PDF | ready to book | **hold** (`caution`): VAT number check digits wrong |
 
-- `stadswarmte-metodius-2026-0141.xml`: **pay** (`ok`): every check clean, and the
-  IBAN matches the account in `vendors.json`.
-- `stadswarmte-metodius-2026-0142.xml`: **stop** (`do_not_pay`): "The invoice asks
-  for payment to a different bank account than the one you have on file:
-  confirm the change with the seller through a channel you already trust
-  before paying." The cheap checks pass this invoice: only the preflight knows
-  your vendor master.
-- `xrechnung-01-01a.xml`: **stop**: its IBAN's bank code (00000000) belongs to
-  no bank, and the VAT number's check digits are wrong.
-- `xrechnung-wrong-total.xml`: **stop**: BR-CO-16, the same IBAN and VAT number.
-- `zugferd-2.0-en16931.pdf`: **hold** (`caution`): the VAT number's check
-  digits are wrong.
+Check mode costs $0.03 an invoice and passes three of the four invoices the
+preflight stops or holds: it cannot know your vendor master, compare the
+bank's country with the seller's, or look the seller up. Preflight mode costs
+$0.25 an invoice ($1.50 for all six). The US invoice's answer names every list
+it was screened against: OFAC SDN and Consolidated, the EU and UK lists, the
+US export control lists, and, for the seller, the development banks'
+debarments and US federal exclusions (SAM.gov).
 
 To pay for only the Stadswarmte Metodius pair ($0.50): `MODE=preflight python
 invoice_agent.py "Check only the two Stadswarmte Metodius invoices."`
@@ -135,14 +130,13 @@ not been submitted" or "not authorized to perform ... aws-marketplace:Subscribe"
 - `marketplace_payments.py`, `setup_aws_billing.py`, `cleanup.py`: AWS's
   [agentcore-samples](https://github.com/awslabs/agentcore-samples), Apache-2.0,
   unchanged.
-- `invoices/xrechnung-01-01a.xml`: KoSIT XRechnung test suite, Apache-2.0;
-  `xrechnung-wrong-total.xml` is it with the amount due changed.
 - `invoices/zugferd-2.0-en16931.pdf`: ZUGFeRD corpus, Apache-2.0.
-- `invoices/stadswarmte-metodius-*.xml`: written for this sample (Peppol BIS
-  Billing 3.0, Dutch rules): a district heating company's monthly invoice to a
-  housing association. Stadswarmte Metodius B.V. is fictional, a tribute to a
-  man who ran a district heating company for years. Its VAT number
-  NL999999990B01 has valid check digits and is not registered (VIES); the KVK
-  numbers are placeholders. The IBANs are widely published examples, not
-  customers' accounts: NL91 ABNA 0417 1643 00 (the account on file) and
-  NL20 INGB 0001 2345 67 (the changed one). `vendors.json` is fictional too.
+- The other invoices were written for this sample, and checked against the
+  official KoSIT validator configurations. All companies in them are
+  fictional: Stadswarmte Metodius B.V. is a tribute to a man who ran a district
+  heating company for years. Their VAT numbers have valid check digits and are
+  not registered (NL999999990B01 and DE987654328 per VIES; GB999999918 not
+  checked with HMRC); registry numbers are placeholders. The IBANs are widely
+  published examples, not customers' accounts: NL91 ABNA 0417 1643 00 and
+  NL20 INGB 0001 2345 67 (Netherlands), DE89 3704 0044 0532 0130 00 (Germany),
+  LT12 1000 0111 0100 1000 (Lithuania). `vendors.json` is fictional too.

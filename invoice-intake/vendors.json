@@ -1,4 +1,5 @@
 {
   "_comment": "Your vendor master: the bank account you have on file for each supplier, by name as it appears on the invoice. Fictional sample data.",
-  "Stadswarmte Metodius B.V.": {"iban": "NL91ABNA0417164300"}
+  "Stadswarmte Metodius B.V.": {"iban": "NL91ABNA0417164300"},
+  "Isolierrohr Brandt GmbH": {"iban": "DE89370400440532013000"}
 }

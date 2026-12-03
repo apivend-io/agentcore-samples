@@ -56,11 +56,11 @@ VENDORS = Path(os.environ.get("VENDORS_FILE", Path(__file__).parent / "vendors.j
 MODE = os.environ.get("MODE", "check")
 if MODE not in ("check", "preflight"):
     sys.exit("MODE is check or preflight")
-# check: five invoices with IBAN checks cost about $0.15; the invoice check is $0.01 and the
+# check: the six sample invoices cost about $0.15; the invoice check is $0.01 and the
 # IBAN check $0.02. Company standing is $0.15: set CHECK_COMPANY=1 and
 # MAX_PRICE_PER_CALL_USD=0.15 (and a larger budget) to use it.
-# preflight: $0.25 an invoice, five invoices $1.25.
-SESSION_BUDGET_USD = os.environ.get("SESSION_BUDGET_USD", "1.50" if MODE == "preflight" else "0.30")
+# preflight: $0.25 an invoice, the six sample invoices $1.50.
+SESSION_BUDGET_USD = os.environ.get("SESSION_BUDGET_USD", "2.00" if MODE == "preflight" else "0.30")
 MAX_PRICE_PER_CALL_USD = os.environ.get("MAX_PRICE_PER_CALL_USD", "0.25" if MODE == "preflight" else "0.02")
 CHECK_COMPANY = os.environ.get("CHECK_COMPANY") == "1"
 
@@ -116,6 +116,7 @@ def invoice_facts(xml: bytes) -> dict:
             "supplier_registration": party.findtext(".//cac:PartyLegalEntity/cbc:CompanyID", None, UBL) if party is not None else None,
             "ibans": [e.text for e in root.findall(".//cac:PayeeFinancialAccount/cbc:ID", UBL) if e.text],
             "total": root.findtext(".//cac:LegalMonetaryTotal/cbc:PayableAmount", None, UBL),
+            "currency": root.findtext("cbc:DocumentCurrencyCode", None, UBL),
         }
     seller = root.find(".//ram:SellerTradeParty", CII)
     return {
@@ -126,6 +127,7 @@ def invoice_facts(xml: bytes) -> dict:
         "supplier_registration": seller.findtext(".//ram:SpecifiedLegalOrganization/ram:ID", None, CII) if seller is not None else None,
         "ibans": [e.text for e in root.findall(".//ram:PayeePartyCreditorFinancialAccount/ram:IBANID", CII) if e.text],
         "total": root.findtext(".//ram:DuePayableAmount", None, CII),
+        "currency": root.findtext(".//ram:InvoiceCurrencyCode", None, CII),
     }
 
 
