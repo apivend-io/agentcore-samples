@@ -69,7 +69,8 @@ pip install -r requirements.txt
 cp env-sample.txt .env
 python setup_aws_billing.py --region us-east-1   # payment manager and the two roles
 # (it needs a user that may create IAM roles; with an existing payment manager
-#  service role, pass --role-arn and --manager-name)
+#  service role, pass --role-arn and --manager-name; its closing hint to run
+#  strands_marketplace_agent.py is from AWS's sample: run invoice_agent.py here)
 python invoice_agent.py                          # MODE=check
 MODE=preflight python invoice_agent.py           # the preflight
 python cleanup.py                                # when you are done
